@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelajah Dunia Makhluk Hidup - MPI IPA Kelas VII</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --secondary: #3b82f6;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --radius: 18px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; }
+
+    /* Animasi */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+
+    /* Layout & Navigasi */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo-area { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: var(--primary-dark); }
+    .student-badge {
+      background: #d1fae5; color: #065f46; padding: 6px 14px;
+      border-radius: 50px; font-weight: 700; font-size: 0.9rem;
+    }
+
+    nav.main-nav {
+      display: none;
+      background: #ffffff;
+      padding: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .nav-btn {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { background: #e2e8f0; transform: translateY(-2px); }
+    .nav-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); }
+
+    .container { max-width: 1050px; margin: 0 auto; padding: 24px 16px 60px; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.4s ease-out; }
+
+    /* Kartu & Komponen */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .section-title {
+      font-size: 1.7rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 20px; font-size: 1rem; }
+
+    /* Tombol */
+    .btn {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary-dark); }
+
+    /* A. Halaman Pembuka */
+    .welcome-box {
+      max-width: 580px;
+      margin: 30px auto;
+      text-align: center;
+      padding: 36px 28px;
+      border-top: 8px solid var(--primary);
+    }
+    .hero-illustrations {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 3.2rem;
+      margin-bottom: 16px;
+    }
+    .input-group { text-align: left; margin-bottom: 16px; }
+    .input-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* C. Menu Materi */
+    .tab-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 50px; border: 2px solid #e2e8f0;
+      background: white; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .ciri-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 18px;
+      border-left: 5px solid var(--primary);
+      transition: transform 0.2s;
+    }
+    .ciri-card:hover { transform: translateY(-4px); background: #f0fdf4; }
+    .ciri-icon { font-size: 2.2rem; margin-bottom: 8px; }
+
+    table.comp-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    table.comp-table th, table.comp-table td {
+      padding: 12px 14px; border: 1px solid #e2e8f0; text-align: left;
+    }
+    table.comp-table th { background: #ecfdf5; color: #065f46; }
+
+    /* D. Menu Eksplorasi */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .organism-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .org-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .org-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: var(--shadow); }
+    .org-emoji { font-size: 3.5rem; margin: 8px 0; display: block; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 800; margin-top: 6px;
+    }
+    .badge-hewan { background: #dbeafe; color: #1e40af; }
+    .badge-tumbuhan { background: #dcfce7; color: #166534; }
+    .badge-jamur { background: #fef3c7; color: #92400e; }
+
+    /* Modal Detail Eksplorasi */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      z-index: 200; justify-content: center; align-items: center; padding: 16px;
+    }
+    .modal-box {
+      background: white; border-radius: 22px; max-width: 500px; width: 100%;
+      padding: 28px; position: relative; animation: fadeIn 0.3s;
+    }
+    .close-modal {
+      position: absolute; top: 16px; right: 16px; border: none; background: #f1f5f9;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+    }
+
+    /* E. Permainan Edukasi */
+    .game-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .level-card {
+      border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; text-align: center;
+      cursor: pointer; transition: 0.2s; background: #f8fafc;
+    }
+    .level-card:hover, .level-card.active { border-color: var(--accent); background: #fffbeb; }
+    .game-arena { background: #f8fafc; border-radius: 16px; padding: 24px; border: 2px dashed #cbd5e1; text-align: center; }
+    .game-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+
+    /* F. Kuis Evaluasi */
+    .quiz-progress {
+      height: 10px; background: #e2e8f0; border-radius: 50px; overflow: hidden; margin-bottom: 20px;
+    }
+    .quiz-progress-bar { height: 100%; background: var(--primary); width: 10%; transition: width 0.3s; }
+    .option-btn {
+      display: block; width: 100%; text-align: left; padding: 14px 18px; margin-bottom: 10px;
+      border: 2px solid #e2e8f0; border-radius: 14px; background: white; font-size: 1rem;
+      font-family: 'Nunito', sans-serif; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--secondary); background: #eff6ff; }
+    .option-btn.correct { border-color: #10b981; background: #d1fae5; color: #065f46; }
+    .option-btn.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+    .feedback-box { padding: 14px; border-radius: 12px; margin-top: 14px; font-weight: 700; display: none; }
+
+    /* H. Hasil Belajar */
+    .score-circle {
+      width: 140px; height: 140px; border-radius: 50%; background: var(--primary);
+      color: white; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; margin: 0 auto 20px; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    }
+    .score-num { font-size: 2.8rem; font-family: 'Fredoka', sans-serif; line-height: 1; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+    .stat-box { background: #f8fafc; padding: 14px; border-radius: 14px; text-align: center; }
+
+    /* Responsif Mobile */
+    @media (max-width: 600px) {
+      .section-title { font-size: 1.4rem; }
+      .nav-btn { font-size: 0.82rem; padding: 8px 12px; }
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header (Tampil setelah mulai) -->
+  <header id="appHeader">
+    <div class="logo-area">
+      <span>🌿</span>
+      <span>Jelajah Dunia Makhluk Hidup</span>
+    </div>
+    <div class="student-badge" id="studentBadge">Siswa: -</div>
+  </header>
+
+  <!-- Navigasi Utama -->
+  <nav class="main-nav" id="mainNav">
+    <button class="nav-btn active" onclick="navigate('petunjuk')">🧭 Petunjuk</button>
+    <button class="nav-btn" onclick="navigate('materi')">📚 Materi</button>
+    <button class="nav-btn" onclick="navigate('eksplorasi')">🔍 Eksplorasi</button>
+    <button class="nav-btn" onclick="navigate('permainan')">🎮 Permainan</button>
+    <button class="nav-btn" onclick="navigate('kuis')">📝 Kuis Evaluasi</button>
+    <button class="nav-btn" onclick="navigate('refleksi')">💭 Refleksi</button>
+    <button class="nav-btn" onclick="navigate('hasil')">🏆 Hasil Belajar</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- A. HALAMAN PEMBUKA -->
+    <section id="sec-pembuka" class="section active">
+      <div class="card welcome-box">
+        <div class="hero-illustrations animate-float">
+          <span>🐱</span><span>🌻</span><span>🦋</span><span>🐟</span><span>🍄</span>
+        </div>
+        <h1 style="font-size: 2.1rem; color: var(--primary-dark); margin-bottom: 8px;">Jelajah Dunia Makhluk Hidup</h1>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Media Pembelajaran Interaktif IPA Kelas VII SMP<br><em>Karakteristik & Klasifikasi Makhluk Hidup</em></p>
+        
+        <div style="background: #f0fdf4; padding: 12px; border-radius: 12px; margin-bottom: 20px; font-size: 0.9rem; color: #065f46; text-align: left;">
+          <strong>🎯 Tujuan Belajar Hari Ini:</strong> Mengamati ciri kehidupan, membedakan benda hidup dan tak hidup, serta mengelompokkan makhluk hidup dengan teliti dan penuh rasa syukur.
+        </div>
+
+        <div class="input-group">
+          <label for="inputNama">Nama Lengkap Peserta Didik</label>
+          <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso" required>
+        </div>
+        <div class="input-group">
+          <label for="inputKelas">Kelas</label>
+          <select id="inputKelas">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VII-C">VII-C</option>
+            <option value="VII-D">VII-D</option>
+            <option value="VII-E">VII-E</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; font-size: 1.15rem;" onclick="mulaiBelajar()">
+          🚀 Mulai Pembelajaran
+        </button>
+      </div>
+    </section>
+
+    <!-- B. MENU PETUNJUK -->
+    <section id="sec-petunjuk" class="section">
+      <div class="card">
+        <h2 class="section-title">🧭 Petunjuk Penggunaan Media</h2>
+        <p class="section-subtitle">Halo penjelajah muda! Ikuti panduan berikut agar kegiatan belajarmu berjalan lancar dan menyenangkan.</p>
+        
+        <div class="grid-cards">
+          <div class="ciri-card">
+            <div class="ciri-icon">📚</div>
+            <h3>1. Menu Materi</h3>
+            <p>Pelajari 8 ciri makhluk hidup, perbedaan benda tak hidup, serta konsep dasar klasifikasi dilengkapi contoh nyata.</p>
+          </div>
+          <div class="ciri-card" style="border-left-color: var(--secondary);">
+            <div class="ciri-icon">🔍</div>
+            <h3>2. Menu Eksplorasi</h3>
+            <p>Amati kartu organisme (kucing, ayam, mangga, lumut, jamur, dll.), bandingkan cirinya, dan uji kemampuan mengelompokkan.</p>
+          </div>
+          <div class="ciri-card" style="border-left-color: var(--accent);">
+            <div class="ciri-icon">🎮</div>
+            <h3>3. Permainan Edukasi</h3>
+            <p>Taklukkan 3 level tantangan interaktif untuk mengasah ketelitian pengamatanmu sebelum mengikuti evaluasi.</p>
+          </div>
+          <div class="ciri-card" style="border-left-color: var(--purple);">
+            <div class="ciri-icon">🏆</div>
+            <h3>4. Kuis & Hasil Belajar</h3>
+            <p>Kerjakan 10 soal kuis, isi refleksi diri, lalu kirimkan nilaimu langsung ke rekapan guru via Google Spreadsheet.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding: 16px; background: #eff6ff; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <strong>📄 Lembar Kerja Peserta Didik (LKPD) Digital:</strong>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Buka dokumen panduan pengamatan kelompok dan materi pengayaan melalui Google Docs.</p>
+          </div>
+          <a href="https://docs.google.com/document/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit" target="_blank" class="btn btn-secondary">
+            📘 Buka LKPD di Google Docs
+          </a>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+          <button class="btn btn-primary" onclick="navigate('materi')">Lanjut ke Materi ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. MENU MATERI -->
+    <section id="sec-materi" class="section">
+      <div class="card">
+        <h2 class="section-title">📚 Materi Pembelajaran IPA</h2>
+        <p class="section-subtitle">Pilih tab topik di bawah ini untuk mempelajari konsep secara bertahap.</p>
+
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="openTab(event, 'tab-ciri')">1. 8 Ciri Makhluk Hidup</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-beda')">2. Hidup vs Tak Hidup</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-klasifikasi')">3. Konsep Klasifikasi</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-kelompok')">4. Kelompok Hewan & Tumbuhan</button>
+        </div>
+
+        <!-- Tab 1: Ciri Makhluk Hidup -->
+        <div id="tab-ciri" class="tab-content active">
+          <div style="background: #ecfdf5; padding: 16px; border-radius: 14px; margin-bottom: 18px;">
+            <strong>💡 Pengertian Makhluk Hidup (Organisme):</strong> Segala sesuatu yang memiliki struktur sel dan menunjukkan gejala-gejala kehidupan untuk mempertahankan kelangsungan hidupnya.
+          </div>
+          <div class="grid-cards">
+            <div class="ciri-card">
+              <div class="ciri-icon">🫁</div>
+              <h4>1. Bernapas (Respirasi)</h4>
+              <p>Menghirup oksigen ($O_2$) untuk menghasilkan energi dan mengeluarkan karbon dioksida ($CO_2$). Contoh: Ikan bernapas dengan insang, pohon mangga melalui stomata.</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">🏃</div>
+              <h4>2. Bergerak</h4>
+              <p>Berpindah tempat (gerak aktif pada hewan seperti kucing berlari) atau bergerak sebagian tubuh (gerak pasif pada bunga matahari mengikuti arah cahaya).</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">🍎</div>
+              <h4>3. Membutuhkan Makanan</h4>
+              <p>Sumber energi untuk beraktivitas. Tumbuhan membuat makanan sendiri (autotrof) lewat fotosintesis; hewan memakan organisme lain (heterotrof).</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">🌱</div>
+              <h4>4. Tumbuh & Berkembang</h4>
+              <p><strong>Tumbuh:</strong> bertambah ukuran/tinggi (bersifat irreversible). <strong>Berkembang:</strong> proses menuju kedewasaan (contoh: ulat menjadi kupu-kupu).</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">🐣</div>
+              <h4>5. Berkembang Biak</h4>
+              <p>Kemampuan menghasilkan keturunan agar jenisnya tidak punah. Contoh: Ayam bertelur (ovipar), kucing melahirkan (vivipar).</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">🌿</div>
+              <h4>6. Peka Terhadap Rangsang</h4>
+              <p>Disebut <em>iritabilitas</em>. Contoh: Daun putri malu mengatup saat disentuh, mata menyipit saat terkena cahaya silau.</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">💧</div>
+              <h4>7. Mengeluarkan Zat Sisa</h4>
+              <p>Disebut <em>ekskresi</em> untuk membuang racun metabolisme. Contoh: Manusia berkeringat, tumbuhan mengeluarkan embun/uap air.</p>
+            </div>
+            <div class="ciri-card">
+              <div class="ciri-icon">🦎</div>
+              <h4>8. Beradaptasi</h4>
+              <p>Menyesuaikan diri terhadap lingkungan agar bertahan hidup. Contoh: Kaktus berdaun duri untuk mengurangi penguapan, bebek berselaput kaki.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Perbedaan Hidup vs Tak Hidup -->
+        <div id="tab-beda" class="tab-content">
+          <p style="margin-bottom: 12px;">Mengapa <strong>mobil</strong> bisa bergerak dan mengeluarkan asap, tetapi tidak disebut makhluk hidup? Mari bandingkan!</p>
+          <div style="overflow-x: auto;">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Aspek Pembanding</th>
+                  <th>Makhluk Hidup (Contoh: Kucing, Pohon Mangga)</th>
+                  <th>Benda Tak Hidup (Contoh: Batu, Robot, Mobil)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Komposisi Penyusun</strong></td>
+                  <td>Tersusun atas sel hidup</td>
+                  <td>Tersusun atas materi mati (logam, mineral, plastik)</td>
+                </tr>
+                <tr>
+                  <td><strong>Metabolisme & Nutrisi</strong></td>
+                  <td>Membutuhkan nutrisi untuk pertumbuhan sel</td>
+                  <td>Bahan bakar/listrik hanya sebagai sumber gerak mekanis</td>
+                </tr>
+                <tr>
+                  <td><strong>Pertumbuhan</strong></td>
+                  <td>Tumbuh dari dalam secara alami dan bertambah besar</td>
+                  <td>Ukuran tetap, tidak dapat bertambah besar sendiri</td>
+                </tr>
+                <tr>
+                  <td><strong>Reproduksi</strong></td>
+                  <td>Dapat menghasilkan keturunan secara biologis</td>
+                  <td>Tidak dapat berkembang biak sendiri</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Konsep Klasifikasi -->
+        <div id="tab-klasifikasi" class="tab-content">
+          <div class="ciri-card" style="margin-bottom: 16px;">
+            <h3>🔬 Pengertian Klasifikasi Makhluk Hidup</h3>
+            <p><strong>Klasifikasi</strong> adalah cara pengelompokan makhluk hidup berdasarkan <strong>persamaan dan perbedaan ciri</strong> yang dimiliki. Cabang ilmu biologi yang mempelajari klasifikasi disebut <strong>Taksonomi</strong> (pelopornya: Carolus Linnaeus).</p>
+          </div>
+          <h3>🎯 Tujuan & Dasar Pengelompokan:</h3>
+          <ul style="margin: 12px 0 16px 22px; line-height: 1.8;">
+            <li>Mempermudah mengenali, membandingkan, dan mempelajari makhluk hidup yang sangat beraneka ragam.</li>
+            <li>Mengetahui hubungan kekerabatan antar makhluk hidup (makin banyak persamaan ciri, makin dekat kekerabatannya).</li>
+            <li><strong>Dasar pengelompokan:</strong> ciri morfologi (bentuk luar), anatomi (struktur dalam), fisiologi (fungsi organ), dan habitat/cara hidup.</li>
+          </ul>
+          <div style="background: #fef3c7; padding: 14px; border-radius: 12px; color: #92400e;">
+            <strong>Urutan Takson (Tertinggi ke Terendah):</strong><br>
+            Kingdom (Kerajaan) → Filum/Divisi → Kelas → Ordo (Bangsa) → Famili (Suku) → Genus (Marga) → Spesies (Jenis).
+          </div>
+        </div>
+
+        <!-- Tab 4: Kelompok Hewan & Tumbuhan -->
+        <div id="tab-kelompok" class="tab-content">
+          <div class="grid-cards">
+            <div class="ciri-card" style="border-left-color: var(--secondary);">
+              <h3>🐾 Kelompok Hewan (Animalia)</h3>
+              <p style="margin-top: 8px;"><strong>1. Vertebrata (Bertulang Belakang):</strong></p>
+              <ul style="margin-left: 18px; font-size: 0.92rem;">
+                <li><em>Pisces</em> (Ikan): bernapas dengan insang, bersirip.</li>
+                <li><em>Amfibi</em> (Katak): hidup di dua alam, kulit lembap.</li>
+                <li><em>Reptilia</em> (Kadal, Ular): kulit bersisik kering.</li>
+                <li><em>Aves</em> (Ayam, Burung): tubuh berbulu, bersayap.</li>
+                <li><em>Mamalia</em> (Kucing, Sapi): menyusui, berambut.</li>
+              </ul>
+              <p style="margin-top: 8px;"><strong>2. Avertebrata (Tak Bertulang Belakang):</strong></p>
+              <p style="font-size: 0.92rem;">Contoh: Kupu-kupu (Arthropoda), cacing tanah, siput.</p>
+            </div>
+            <div class="ciri-card" style="border-left-color: var(--primary);">
+              <h3>🌿 Kelompok Tumbuhan (Plantae)</h3>
+              <ul style="margin-left: 18px; margin-top: 8px; line-height: 1.7; font-size: 0.92rem;">
+                <li><strong>Lumut (Bryophyta):</strong> belum memiliki akar, batang, dan daun sejati; hidup di tempat lembap.</li>
+                <li><strong>Paku (Pteridophyta):</strong> memiliki akar, batang, daun sejati; berkembang biak dengan spora.</li>
+                <li><strong>Tumbuhan Berbiji (Spermatophyta):</strong> menghasilkan biji. Dibagi menjadi <em>Monokotil</em> (biji berkeping satu, contoh: jagung, kelapa) dan <em>Dikotil</em> (biji berkeping dua, contoh: pohon mangga, bunga matahari).</li>
+              </ul>
+            </div>
+            <div class="ciri-card" style="border-left-color: var(--accent);">
+              <h3>🍄 Kelompok Jamur (Fungi)</h3>
+              <p style="margin-top: 8px; font-size: 0.92rem;">Jamur <strong>bukan tumbuhan</strong> karena tidak memiliki klorofil sehingga tidak bisa berfotosintesis. Jamur memperoleh makanan dengan menguraikan sisa organisme lain (saprofit) dan berkembang biak dengan spora.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+          <button class="btn btn-primary" onclick="navigate('eksplorasi')">Lanjut ke Eksplorasi 🔍</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. MENU EKSPLORASI -->
+    <section id="sec-eksplorasi" class="section">
+      <div class="card">
+        <h2 class="section-title">🔍 Laboratorium Eksplorasi Organisme</h2>
+        <p class="section-subtitle">Klik kartu organisme untuk mengamati ciri khususnya, lalu gunakan filter untuk melihat persamaan & perbedaan kelompok!</p>
+
+        <div class="filter-bar">
+          <button class="tab-btn active" onclick="filterOrganisme('semua', this)">Semua Organisme (8)</button>
+          <button class="tab-btn" onclick="filterOrganisme('Hewan', this)">🐾 Kelompok Hewan</button>
+          <button class="tab-btn" onclick="filterOrganisme('Tumbuhan', this)">🌿 Kelompok Tumbuhan</button>
+          <button class="tab-btn" onclick="filterOrganisme('Jamur', this)">🍄 Kelompok Jamur</button>
+          <button class="tab-btn" onclick="filterOrganisme('autotrof', this)">☀️ Bisa Fotosintesis</button>
+        </div>
+
+        <div class="organism-grid" id="organismGrid"></div>
+
+        <!-- Mini Tantangan Pengamatan -->
+        <div style="margin-top: 24px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 18px;">
+          <h3>🧪 Cek Ketelitian Pengamatanmu!</h3>
+          <p style="margin: 6px 0 12px;">Berdasarkan hasil pengamatan kartu di atas, mengapa <strong>Jamur Tiram</strong> tidak dikelompokkan ke dalam kelompok Tumbuhan bersama Pohon Mangga?</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-outline" onclick="cekEksplorasi(false)">Karena jamur tidak punya akar</button>
+            <button class="btn btn-outline" onclick="cekEksplorasi(true)">Karena jamur tidak memiliki klorofil (tidak berfotosintesis)</button>
+            <button class="btn btn-outline" onclick="cekEksplorasi(false)">Karena jamur bisa berpindah tempat</button>
+          </div>
+          <p id="eksplorasiFeedback" style="margin-top: 10px; font-weight: 700;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. MENU PERMAINAN EDUKASI -->
+    <section id="sec-permainan" class="section">
+      <div class="card">
+        <h2 class="section-title">🎮 Arena Permainan Edukasi</h2>
+        <p class="section-subtitle">Selesaikan 3 level permainan untuk menguji pemahamanmu dengan cara seru!</p>
+
+        <div class="game-selector">
+          <div class="level-card active" id="card-lvl-1" onclick="loadGameLevel(1)">
+            <div style="font-size: 2rem;">🕵️‍♂️</div>
+            <h3>Level 1: Tebak Makhluk Hidup</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Tebak organisme berdasarkan petunjuk ciri-cirinya.</p>
+          </div>
+          <div class="level-card" id="card-lvl-2" onclick="loadGameLevel(2)">
+            <div style="font-size: 2rem;">⚖️</div>
+            <h3>Level 2: Pilah Hidup vs Tak Hidup</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Klasifikasikan objek dengan cepat dan tepat.</p>
+          </div>
+          <div class="level-card" id="card-lvl-3" onclick="loadGameLevel(3)">
+            <div style="font-size: 2rem;">🧬</div>
+            <h3>Level 3: Detektif Klasifikasi</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Temukan kelompok takson yang paling sesuai.</p>
+          </div>
+        </div>
+
+        <div class="game-arena" id="gameArena">
+          <!-- Konten game diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- F. MENU KUIS EVALUASI -->
+    <section id="sec-kuis" class="section">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <h2 class="section-title">📝 Kuis Evaluasi Akhir (10 Soal)</h2>
+          <span class="student-badge" id="quizCounter">Soal 1 dari 10</span>
+        </div>
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quizProgressBar"></div>
+        </div>
+
+        <div id="quizContainer">
+          <!-- Soal dimuat dinamis -->
+        </div>
+
+        <div class="feedback-box" id="quizFeedback"></div>
+
+        <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+          <button class="btn btn-primary" id="btnNextSoal" style="display: none;" onclick="nextSoal()">Soal Berikutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. MENU REFLEKSI -->
+    <section id="sec-refleksi" class="section">
+      <div class="card">
+        <h2 class="section-title">💭 Refleksi Pembelajaran</h2>
+        <p class="section-subtitle">Tuliskan pemikiranmu dengan jujur setelah menjelajahi materi dan permainan hari ini.</p>
+
+        <div class="input-group">
+          <label>1. Apa pengetahuan baru paling menarik yang kamu peroleh hari ini?</label>
+          <textarea id="ref1" rows="3" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="input-group">
+          <label>2. Menurutmu, mengapa para ilmuwan perlu mengelompokkan makhluk hidup?</label>
+          <textarea id="ref2" rows="3" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+        <div class="input-group">
+          <label>3. Bagaimana cara nyata yang dapat kamu lakukan untuk menjaga kelestarian makhluk hidup di lingkungan sekitar sekolah/rumah?</label>
+          <textarea id="ref3" rows="3" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" onclick="simpanRefleksi()">💾 Simpan Refleksi & Lihat Hasil Belajar</button>
+        <p id="refleksiMsg" style="margin-top: 10px; color: var(--primary-dark); font-weight: 700;"></p>
+      </div>
+    </section>
+
+    <!-- H. MENU HASIL BELAJAR -->
+    <section id="sec-hasil" class="section">
+      <div class="card" style="text-align: center;">
+        <h2 class="section-title" style="justify-content: center;">🏆 Sertifikat & Hasil Belajar</h2>
+        <p class="section-subtitle">Rekapitulasi pencapaian kompetensi IPA Kelas VII</p>
+
+        <div class="score-circle">
+          <span style="font-size: 0.85rem;">SKOR AKHIR</span>
+          <span class="score-num" id="finalScore">0</span>
+        </div>
+
+        <h3 id="resultName" style="font-size: 1.4rem;">Nama Siswa</h3>
+        <p id="resultClass" style="color: var(--text-muted); margin-bottom: 12px;">Kelas: -</p>
+        <div id="resultCategory" class="badge" style="font-size: 1rem; padding: 8px 18px; background: #fef3c7; color: #92400e;">
+          Belum Mengerjakan Kuis
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);" id="statBenar">0</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Jawaban Benar</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--danger);" id="statSalah">0</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Jawaban Salah</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent);" id="statGame">0</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Poin Permainan</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+          <button class="btn btn-primary" id="btnKirimSpreadsheet" onclick="kirimKeSpreadsheet()">
+            📊 Kirim Hasil ke Google Spreadsheet
+          </button>
+          <button class="btn btn-outline" onclick="ulangiKuis()">🔄 Ulangi Kuis</button>
+        </div>
+        <p id="spreadsheetStatus" style="margin-top: 14px; font-weight: 700; font-size: 0.95rem;"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal Detail Organisme (Eksplorasi) -->
+  <div class="modal-overlay" id="orgModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="tutupModal()">✕</button>
+      <div style="text-align: center;">
+        <div id="modalEmoji" style="font-size: 4.5rem;">🐱</div>
+        <h2 id="modalTitle" style="color: var(--primary-dark);">Kucing</h2>
+        <p id="modalLatin" style="font-style: italic; color: var(--text-muted); margin-bottom: 12px;">Felis catus</p>
+      </div>
+      <div style="background: #f8fafc; padding: 14px; border-radius: 12px; line-height: 1.7; font-size: 0.95rem;">
+        <p><strong>Kelompok:</strong> <span id="modalGroup"></span></p>
+        <p><strong>Cara Memperoleh Makanan:</strong> <span id="modalFood"></span></p>
+        <p><strong>Alat Pernapasan:</strong> <span id="modalBreath"></span></p>
+        <p><strong>Berkembang Biak:</strong> <span id="modalRepro"></span></p>
+        <p><strong>Ciri Khusus:</strong> <span id="modalTrait"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // KONFIGURASI GOOGLE APPS SCRIPT WEB APP URL
+    // ==========================================
+    // Ganti URL di bawah ini dengan URL Web App hasil deploy Google Apps Script Anda
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec";
+
+    // ==========================================
+    // STATE APLIKASI
+    // ==========================================
+    let studentData = {
+      nama: "",
+      kelas: "",
+      skorKuis: 0,
+      benar: 0,
+      salah: 0,
+      poinGame: 0,
+      predikat: "Belum Dinilai",
+      refleksi: ""
+    };
+
+    // ==========================================
+    // DATA EKSPLORASI ORGANISME
+    // ==========================================
+    const organisms = [
+      {
+        nama: "Kucing", latin: "Felis catus", emoji: "🐱", kelompok: "Hewan", sub: "Mamalia (Vertebrata)",
+        nutrisi: "Heterotrof (Karnivora)", napas: "Paru-paru", repro: "Melahirkan (Vivipar)",
+        ciri: "Tubuh ditutupi rambut, menyusui anaknya, memiliki cakar tajam dan kumis sebagai alat indra.", foto: false
+      },
+      {
+        nama: "Ayam", latin: "Gallus gallus domesticus", emoji: "🐓", kelompok: "Hewan", sub: "Aves (Vertebrata)",
+        nutrisi: "Heterotrof (Omnivora)", napas: "Paru-paru & pundi-pundi udara", repro: "Bertelur (Ovipar)",
+        ciri: "Tubuh ditutupi bulu, memiliki paruh, sepasang sayap, dan kaki bersisik untuk mengais tanah.", foto: false
+      },
+      {
+        nama: "Ikan Mas", latin: "Cyprinus carpio", emoji: "🐟", kelompok: "Hewan", sub: "Pisces (Vertebrata)",
+        nutrisi: "Heterotrof", napas: "Insang", repro: "Bertelur (Ovipar)",
+        ciri: "Hidup di air, tubuh berlendir dan bersisik, bergerak menggunakan sirip dan ekor.", foto: false
+      },
+      {
+        nama: "Kupu-kupu", latin: "Rhopalocera", emoji: "🦋", kelompok: "Hewan", sub: "Insekta (Avertebrata)",
+        nutrisi: "Heterotrof (Penghisap nektar)", napas: "Trakea", repro: "Bertelur (Metamorfosis sempurna)",
+        ciri: "Tidak bertulang belakang, memiliki 3 pasang kaki, tubuh beruas-ruas, dan sayap bersisik indah.", foto: false
+      },
+      {
+        nama: "Pohon Mangga", latin: "Mangifera indica", emoji: "🥭", kelompok: "Tumbuhan", sub: "Spermatophyta (Dikotil)",
+        nutrisi: "Autotrof (Fotosintesis)", napas: "Stomata & Lentisel", repro: "Biji (Generatif) & Cangkok (Vegetatif)",
+        ciri: "Berakar tunggang, batang berkambium, tulang daun menyirip, dan biji berkeping dua.", foto: true
+      },
+      {
+        nama: "Bunga Matahari", latin: "Helianthus annuus", emoji: "🌻", kelompok: "Tumbuhan", sub: "Spermatophyta (Dikotil)",
+        nutrisi: "Autotrof (Fotosintesis)", napas: "Stomata", repro: "Biji",
+        ciri: "Menunjukkan gerak fototropisme (bunga menghadap ke arah datangnya cahaya matahari).", foto: true
+      },
+      {
+        nama: "Tumbuhan Lumut", latin: "Bryophyta", emoji: "🌱", kelompok: "Tumbuhan", sub: "Bryophyta (Tumbuhan Tak Berpembuluh)",
+        nutrisi: "Autotrof (Fotosintesis)", napas: "Difusi permukaan tubuh", repro: "Spora",
+        ciri: "Hidup di tempat lembap, belum memiliki akar, batang, dan daun sejati (talus).", foto: true
+      },
+      {
+        nama: "Jamur Tiram", latin: "Pleurotus ostreatus", emoji: "🍄", kelompok: "Jamur", sub: "Fungi (Basidiomycota)",
+        nutrisi: "Heterotrof (Saprofit/Pengurai)", napas: "Difusi permukaan hifa", repro: "Spora",
+        ciri: "Tidak berklorofil, tubuh tersusun atas benang-benang hifa, tumbuh pada kayu lapuk.", foto: false
+      }
+    ];
+
+    // ==========================================
+    // DATA PERMAINAN 3 LEVEL
+    // ==========================================
+    const gameData = {
+      1: [
+        { clue: "Aku tidak bertulang belakang, bernapas dengan trakea, mengalami metamorfosis sempurna dari ulat, dan membantu penyerbukan bunga. Siapakah aku?", options: ["Ayam", "Kupu-kupu", "Ikan Mas", "Kucing"], ans: "Kupu-kupu" },
+        { clue: "Aku hidup di tempat lembap, berwarna hijau karena berklorofil, berkembang biak dengan spora, namun belum punya akar sejati. Siapakah aku?", options: ["Lumut", "Pohon Mangga", "Jamur Tiram", "Bunga Matahari"], ans: "Lumut" },
+        { clue: "Aku sering dikira tumbuhan, tetapi aku tidak memiliki klorofil dan hidup menguraikan batang kayu yang lapuk. Siapakah aku?", options: ["Bunga Matahari", "Lumut", "Jamur Tiram", "Paku"], ans: "Jamur Tiram" }
+      ],
+      2: [
+        { item: "🪨 Batu Sungai", type: "Benda Tak Hidup", reason: "Batu tidak bernapas, tidak tumbuh, dan tidak tersusun atas sel." },
+        { item: "🌻 Bunga Matahari", type: "Makhluk Hidup", reason: "Bunga matahari melakukan fotosintesis dan peka terhadap cahaya." },
+        { item: "🤖 Robot Pembersih", type: "Benda Tak Hidup", reason: "Meski bergerak dengan baterai, robot tidak bereproduksi maupun bermetabolisme." },
+        { item: "🐟 Ikan Mas", type: "Makhluk Hidup", reason: "Ikan bernapas dengan insang, bergerak, dan berkembang biak." }
+      ],
+      3: [
+        { q: "Kucing, sapi, dan kelelawar dikelompokkan dalam kelas yang sama (Mamalia) karena persamaan ciri...", options: ["Memiliki sayap", "Menyusui anaknya dan berambut", "Bertelur", "Hidup di darat"], ans: "Menyusui anaknya dan berambut" },
+        { q: "Pohon mangga dan bunga matahari termasuk tumbuhan Dikotil karena memiliki ciri...", options: ["Akar serabut", "Tulang daun sejajar", "Biji berkeping dua dan berakar tunggang", "Tidak berbunga"], ans: "Biji berkeping dua dan berakar tunggang" }
+      ]
+    };
+    let currentGameLevel = 1;
+    let currentGameStep = 0;
+
+    // ==========================================
+    // DATA KUIS EVALUASI (10 SOAL)
+    // ==========================================
+    const quizQuestions = [
+      {
+        q: "1. Saat Rina menyentuh daun putri malu di halaman sekolah, daun tersebut segera mengatup. Peristiwa ini menunjukkan ciri makhluk hidup yaitu...",
+        opts: ["A. Berkembang biak", "B. Peka terhadap rangsang (iritabilitas)", "C. Mengeluarkan zat sisa", "D. Membutuhkan makanan"],
+        ans: 1, exp: "Daun putri malu merespons sentuhan dengan mengatupkan daunnya, yang merupakan contoh iritabilitas."
+      },
+      {
+        q: "2. Mobil dapat bergerak cepat dan mengeluarkan asap dari knalpotnya, tetapi mobil bukan makhluk hidup karena...",
+        opts: ["A. Tidak membutuhkan energi", "B. Tidak dapat bergerak sendiri", "C. Tidak tersusun atas sel dan tidak berkembang biak", "D. Tidak mengeluarkan zat sisa"],
+        ans: 2, exp: "Benda tak hidup tidak memiliki struktur sel, tidak tumbuh secara biologis, dan tidak bereproduksi."
+      },
+      {
+        q: "3. Perhatikan gambar ilustrasi: 🌱 Biji kacang hijau ditanam, lalu dalam 7 hari bertambah tinggi menjadi 12 cm dan muncul daun. Ciri makhluk hidup yang tampak adalah...",
+        opts: ["A. Tumbuh dan berkembang", "B. Ekskresi", "C. Adaptasi morfologi", "D. Respirasi"],
+        ans: 0, exp: "Pertambahan tinggi batang dan munculnya organ daun merupakan proses pertumbuhan dan perkembangan."
+      },
+      {
+        q: "4. Pada pagi hari, sering terlihat tetesan air di ujung daun keladi atau rumput meskipun tidak turun hujan. Hal ini membuktikan tumbuhan melakukan...",
+        opts: ["A. Fotosintesis", "B. Gerak aktif", "C. Ekskresi / Gutasi (mengeluarkan zat sisa)", "D. Pencernaan makanan"],
+        ans: 2, exp: "Tumbuhan mengeluarkan kelebihan air dan zat sisa melalui stomata atau hidatoda (gutasi)."
+      },
+      {
+        q: "5. Tujuan utama para ilmuwan melakukan klasifikasi makhluk hidup adalah...",
+        opts: ["A. Mengubah nama asli hewan menjadi bahasa Latin", "B. Mempermudah mengenali, mempelajari, dan mengetahui kekerabatan makhluk hidup", "C. Mengurangi jumlah spesies di bumi", "D. Memisahkan hewan buas dari manusia"],
+        ans: 1, exp: "Klasifikasi memudahkan studi keanekaragaman hayati berdasarkan persamaan dan perbedaan ciri."
+      },
+      {
+        q: "6. Dalam urutan tingkatan takson dari tertinggi ke terendah, urutan yang benar adalah...",
+        opts: ["A. Kingdom – Kelas – Filum – Ordo – Famili – Genus – Spesies", "B. Kingdom – Filum – Kelas – Ordo – Famili – Genus – Spesies", "C. Spesies – Genus – Famili – Ordo – Kelas – Filum – Kingdom", "D. Kingdom – Ordo – Kelas – Filum – Genus – Famili – Spesies"],
+        ans: 1, exp: "Urutan takson hewan: Kingdom → Filum → Kelas → Ordo → Famili → Genus → Spesies."
+      },
+      {
+        q: "7. Ditemukan organisme dengan ciri: tubuh ditutupi bulu, bernapas dengan paru-paru, memiliki paruh, dan berkembang biak dengan bertelur. Organisme tersebut termasuk kelompok...",
+        opts: ["A. Mamalia", "B. Reptilia", "C. Aves", "D. Amfibi"],
+        ans: 2, exp: "Tubuh berbulu dan berparuh adalah ciri khas kelas Aves (bangsa unggas/burung), seperti ayam."
+      },
+      {
+        q: "8. Mengapa jamur tiram (🍄) dipisahkan dari kerajaan tumbuhan (Plantae)?",
+        opts: ["A. Jamur dapat berjalan", "B. Jamur tidak memiliki klorofil sehingga tidak dapat berfotosintesis", "C. Jamur bernapas dengan insang", "D. Jamur berkembang biak dengan biji"],
+        ans: 1, exp: "Jamur bersifat heterotrof (tidak berklorofil), berbeda dengan tumbuhan yang autotrof."
+      },
+      {
+        q: "9. Pohon mangga dan tanaman jagung sama-sama menghasilkan biji. Namun keduanya dibedakan menjadi Dikotil dan Monokotil berdasarkan...",
+        opts: ["A. Warna bunganya", "B. Jumlah keping biji dan sistem perakarannya", "C. Tempat hidupnya di air atau darat", "D. Ada tidaknya klorofil"],
+        ans: 1, exp: "Mangga berkeping biji dua & berakar tunggang (Dikotil), sedangkan jagung berkeping satu & berakar serabut (Monokotil)."
+      },
+      {
+        q: "10. Di sebuah kebun ditemukan kupu-kupu, belalang, dan laba-laba. Ketiganya dikelompokkan bersama sebagai Avertebrata karena...",
+        opts: ["A. Memiliki sayap untuk terbang", "B. Tidak memiliki tulang belakang", "C. Hidup di dalam tanah", "D. Menyusui anaknya"],
+        ans: 1, exp: "Avertebrata adalah kelompok hewan yang tidak memiliki tulang belakang."
+      }
+    ];
+    let currentSoalIdx = 0;
+    let userAnswers = [];
+
+    // ==========================================
+    // FUNGSI NAVIGASI & INISIALISASI
+    // ==========================================
+    function mulaiBelajar() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value;
+      if (!nama || !kelas) {
+        alert("Silakan isi Nama Lengkap dan pilih Kelas terlebih dahulu ya!");
+        return;
+      }
+      studentData.nama = nama;
+      studentData.kelas = kelas;
+
+      document.getElementById("studentBadge").textContent = `👤 ${nama} (${kelas})`;
+      document.getElementById("resultName").textContent = nama;
+      document.getElementById("resultClass").textContent = `Kelas: ${kelas}`;
+
+      document.getElementById("appHeader").style.display = "flex";
+      document.getElementById("mainNav").style.display = "flex";
+
+      renderOrganisms("semua");
+      loadGameLevel(1);
+      renderSoal();
+      navigate("petunjuk");
+    }
+
+    function navigate(secId) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`sec-${secId}`).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.getAttribute("onclick").includes(secId)) btn.classList.add("active");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openTab(evt, tabId) {
+      document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab-buttons .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    // ==========================================
+    // LOGIKA EKSPLORASI
+    // ==========================================
+    function renderOrganisms(filter) {
+      const grid = document.getElementById("organismGrid");
+      grid.innerHTML = "";
+      const filtered = organisms.filter(o => {
+        if (filter === "semua") return true;
+        if (filter === "autotrof") return o.foto === true;
+        return o.kelompok === filter;
+      });
+
+      filtered.forEach((org) => {
+        const badgeClass = org.kelompok === "Hewan" ? "badge-hewan" : (org.kelompok === "Tumbuhan" ? "badge-tumbuhan" : "badge-jamur");
+        const card = document.createElement("div");
+        card.className = "org-card";
+        card.innerHTML = `
+          <span class="org-emoji">${org.emoji}</span>
+          <h3>${org.nama}</h3>
+          <p style="font-size:0.82rem; font-style:italic; color:#64748b;">${org.latin}</p>
+          <span class="badge ${badgeClass}">${org.kelompok}</span>
+        `;
+        card.onclick = () => bukaModalOrganisme(org);
+        grid.appendChild(card);
+      });
+    }
+
+    function filterOrganisme(filter, btn) {
+      document.querySelectorAll(".filter-bar .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderOrganisms(filter);
+    }
+
+    function bukaModalOrganisme(org) {
+      document.getElementById("modalEmoji").textContent = org.emoji;
+      document.getElementById("modalTitle").textContent = org.nama;
+      document.getElementById("modalLatin").textContent = `${org.latin} (${org.sub})`;
+      document.getElementById("modalGroup").textContent = org.kelompok;
+      document.getElementById("modalFood").textContent = org.nutrisi;
+      document.getElementById("modalBreath").textContent = org.napas;
+      document.getElementById("modalRepro").textContent = org.repro;
+      document.getElementById("modalTrait").textContent = org.ciri;
+      document.getElementById("orgModal").style.display = "flex";
+    }
+
+    function tutupModal() {
+      document.getElementById("orgModal").style.display = "none";
+    }
+
+    function cekEksplorasi(isCorrect) {
+      const fb = document.getElementById("eksplorasiFeedback");
+      if (isCorrect) {
+        fb.style.color = "#059669";
+        fb.textContent = "✅ Tepat sekali! Jamur tidak berklorofil sehingga tidak bisa membuat makanan sendiri seperti tumbuhan.";
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = "❌ Belum tepat. Coba klik kartu Jamur Tiram dan Pohon Mangga untuk membandingkan cara memperoleh makanannya!";
+      }
+    }
+
+    // ==========================================
+    // LOGIKA PERMAINAN 3 LEVEL
+    // ==========================================
+    function loadGameLevel(lvl) {
+      currentGameLevel = lvl;
+      currentGameStep = 0;
+      document.querySelectorAll(".level-card").forEach(c => c.classList.remove("active"));
+      document.getElementById(`card-lvl-${lvl}`).classList.add("active");
+      renderGameStep();
+    }
+
+    function renderGameStep() {
+      const arena = document.getElementById("gameArena");
+      const list = gameData[currentGameLevel];
+
+      if (currentGameStep >= list.length) {
+        arena.innerHTML = `
+          <div style="font-size: 3rem;">🎉</div>
+          <h3>Level ${currentGameLevel} Selesai!</h3>
+          <p>Total Poin Permainanmu saat ini: <strong>${studentData.poinGame} Poin</strong></p>
+          <div style="margin-top:16px;">
+            ${currentGameLevel < 3 ? `<button class="btn btn-primary" onclick="loadGameLevel(${currentGameLevel + 1})">Lanjut ke Level ${currentGameLevel + 1} ➡️</button>` : `<button class="btn btn-secondary" onclick="navigate('kuis')">Lanjut ke Kuis Evaluasi 📝</button>`}
+          </div>
+        `;
+        return;
+      }
+
+      const item = list[currentGameStep];
+      if (currentGameLevel === 1 || currentGameLevel === 3) {
+        const text = currentGameLevel === 1 ? item.clue : item.q;
+        arena.innerHTML = `
+          <span class="badge badge-hewan">Level ${currentGameLevel} • Tantangan ${currentGameStep + 1}/${list.length}</span>
+          <h3 style="margin: 16px auto; max-width: 650px;">"${text}"</h3>
+          <div class="game-options">
+            ${item.options.map(opt => `<button class="btn btn-outline" onclick="checkGameAns('${opt}', '${item.ans}')">${opt}</button>`).join("")}
+          </div>
+          <p id="gameFeedback" style="margin-top: 14px; font-weight: 700;"></p>
+        `;
+      } else if (currentGameLevel === 2) {
+        arena.innerHTML = `
+          <span class="badge badge-jamur">Level 2 • Objek ${currentGameStep + 1}/${list.length}</span>
+          <div style="font-size: 3.5rem; margin: 12px 0;">${item.item}</div>
+          <p>Termasuk kategori apakah objek di atas?</p>
+          <div class="game-options">
+            <button class="btn btn-primary" onclick="checkGameLvl2('Makhluk Hidup')">🌱 Makhluk Hidup</button>
+            <button class="btn btn-accent" onclick="checkGameLvl2('Benda Tak Hidup')">🪨 Benda Tak Hidup</button>
+          </div>
+          <p id="gameFeedback" style="margin-top: 14px; font-weight: 700;"></p>
+        `;
+      }
+    }
+
+    function checkGameAns(selected, correct) {
+      const fb = document.getElementById("gameFeedback");
+      if (selected === correct) {
+        studentData.poinGame += 10;
+        updateHasilUI();
+        fb.style.color = "#059669";
+        fb.textContent = "✅ Benar! +10 Poin";
+        setTimeout(() => { currentGameStep++; renderGameStep(); }, 900);
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = "❌ Kurang tepat, coba perhatikan ciri-cirinya lagi!";
+      }
+    }
+
+    function checkGameLvl2(choice) {
+      const item = gameData[2][currentGameStep];
+      const fb = document.getElementById("gameFeedback");
+      if (choice === item.type) {
+        studentData.poinGame += 10;
+        updateHasilUI();
+        fb.style.color = "#059669";
+        fb.textContent = `✅ Tepat! ${item.reason} (+10 Poin)`;
+        setTimeout(() => { currentGameStep++; renderGameStep(); }, 1400);
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = `❌ Kurang tepat. ${item.reason}`;
+      }
+    }
+
+    // ==========================================
+    // LOGIKA KUIS EVALUASI
+    // ==========================================
+    function renderSoal() {
+      const qObj = quizQuestions[currentSoalIdx];
+      document.getElementById("quizCounter").textContent = `Soal ${currentSoalIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById("quizProgressBar").style.width = `${((currentSoalIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById("quizFeedback").style.display = "none";
+      document.getElementById("btnNextSoal").style.display = "none";
+
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = `
+        <h3 style="margin-bottom: 16px; line-height: 1.5;">${qObj.q}</h3>
+        <div id="optionsList">
+          ${qObj.opts.map((opt, i) => `<button class="option-btn" onclick="pilihJawaban(${i}, this)">${opt}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function pilihJawaban(idx, btnEl) {
+      const qObj = quizQuestions[currentSoalIdx];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "block";
+
+      if (idx === qObj.ans) {
+        btnEl.classList.add("correct");
+        studentData.benar++;
+        fb.style.background = "#d1fae5";
+        fb.style.color = "#065f46";
+        fb.innerHTML = `✅ <strong>Jawaban Benar!</strong> ${qObj.exp}`;
+      } else {
+        btnEl.classList.add("wrong");
+        allBtns[qObj.ans].classList.add("correct");
+        studentData.salah++;
+        fb.style.background = "#fee2e2";
+        fb.style.color = "#991b1b";
+        fb.innerHTML = `❌ <strong>Kurang Tepat.</strong> ${qObj.exp}`;
+      }
+
+      studentData.skorKuis = studentData.benar * 10;
+      updateHasilUI();
+
+      const nextBtn = document.getElementById("btnNextSoal");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = currentSoalIdx === quizQuestions.length - 1 ? "Lihat Hasil Belajar 🏆" : "Soal Berikutnya ➡️";
+    }
+
+    function nextSoal() {
+      if (currentSoalIdx < quizQuestions.length - 1) {
+        currentSoalIdx++;
+        renderSoal();
+      } else {
+        navigate("refleksi");
+      }
+    }
+
+    function ulangiKuis() {
+      currentSoalIdx = 0;
+      studentData.benar = 0;
+      studentData.salah = 0;
+      studentData.skorKuis = 0;
+      updateHasilUI();
+      renderSoal();
+      navigate("kuis");
+    }
+
+    // ==========================================
+    // REFLEKSI & HASIL BELAJAR
+    // ==========================================
+    function simpanRefleksi() {
+      const r1 = document.getElementById("ref1").value.trim();
+      const r2 = document.getElementById("ref2").value.trim();
+      const r3 = document.getElementById("ref3").value.trim();
+
+      if (!r1 || !r2 || !r3) {
+        alert("Mohon lengkapi ketiga pertanyaan refleksi terlebih dahulu ya!");
+        return;
+      }
+      studentData.refleksi = `1) ${r1} | 2) ${r2} | 3) ${r3}`;
+      document.getElementById("refleksiMsg").textContent = "✅ Refleksi tersimpan! Mengarahkan ke halaman Hasil Belajar...";
+      setTimeout(() => navigate("hasil"), 800);
+    }
+
+    function updateHasilUI() {
+      const skor = studentData.skorKuis;
+      document.getElementById("finalScore").textContent = skor;
+      document.getElementById("statBenar").textContent = studentData.benar;
+      document.getElementById("statSalah").textContent = studentData.salah;
+      document.getElementById("statGame").textContent = studentData.poinGame;
+
+      let predikat = "Perlu Bimbingan";
+      let bg = "#fee2e2"; let col = "#991b1b";
+      if (skor >= 90) { predikat = "🌟 Sangat Baik (A)"; bg = "#d1fae5"; col = "#065f46"; }
+      else if (skor >= 80) { predikat = "👍 Baik (B)"; bg = "#dbeafe"; col = "#1e40af"; }
+      else if (skor >= 70) { predikat = "👌 Cukup (C)"; bg = "#fef3c7"; col = "#92400e"; }
+
+      studentData.predikat = predikat;
+      const catEl = document.getElementById("resultCategory");
+      catEl.textContent = predikat;
+      catEl.style.background = bg;
+      catEl.style.color = col;
+    }
+
+    // ==========================================
+    // INTEGRASI GOOGLE SPREADSHEET (APPS SCRIPT)
+    // ==========================================
+    function kirimKeSpreadsheet() {
+      const statusEl = document.getElementById("spreadsheetStatus");
+      const btn = document.getElementById("btnKirimSpreadsheet");
+
+      if (GOOGLE_SCRIPT_URL.includes("GANTI_DENGAN_ID")) {
+        statusEl.style.color = "#d97706";
+        statusEl.innerHTML = "⚠️ URL Google Apps Script belum dipasang oleh guru. Data simulasi siap dikirim: " +
+          `<strong>${studentData.nama} (${studentData.kelas}) - Skor: ${studentData.skorKuis}</strong>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Mengirim data...";
+
+      const payload = {
+        tanggal: new Date().toLocaleString("id-ID"),
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        skor: studentData.skorKuis,
+        benar: studentData.benar,
+        salah: studentData.salah,
+        poinGame: studentData.poinGame,
+        predikat: studentData.predikat,
+        refleksi: studentData.refleksi
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.style.color = "#059669";
+        statusEl.textContent = "✅ Berhasil! Hasil belajarmu telah tercatat di Google Spreadsheet Guru.";
+        btn.textContent = "✔️ Terkirim";
+      })
+      .catch(err => {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "❌ Gagal mengirim data. Periksa koneksi internetmu.";
+        btn.disabled = false;
+        btn.textContent = "📊 Kirim Hasil ke Google Spreadsheet";
+      });
+    }
+  </script>
+</body>
+</html>
